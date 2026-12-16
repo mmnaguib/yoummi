@@ -1,0 +1,248 @@
+/* ============ مواقيت الصلاة ============ */
+
+.countdown {
+  font-variant-numeric: tabular-nums;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.next-prayer-caption {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.next-prayer-remaining {
+  display: block;
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+/* ----- الشريط في الصفحة الرئيسية ----- */
+.next-prayer-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+  padding: 16px 20px;
+  color: #ffffff;
+  text-decoration: none;
+  background: linear-gradient(120deg, #1e3a8a, var(--primary-green) 60%, #7c3aed);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.next-prayer-banner:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(46, 155, 90, 0.3);
+}
+
+.next-prayer-icon {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background-color: rgba(255, 255, 255, 0.15);
+  font-size: 26px;
+}
+
+.next-prayer-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.next-prayer-info strong {
+  display: block;
+  font-size: 18px;
+}
+
+.next-prayer-banner .muted {
+  color: #dbeafe;
+  font-weight: 500;
+  font-size: 15px;
+  margin: 0;
+}
+
+/* ----- لو المدينة مش متحددة ----- */
+.prayer-empty {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.prayer-empty > span {
+  font-size: 28px;
+}
+
+.prayer-empty p {
+  flex: 1;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* ----- الكارت الكامل في صفحة صلاتي ----- */
+.prayer-card {
+  margin-bottom: 18px;
+}
+
+.prayer-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.prayer-card-head h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.prayer-next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  color: #ffffff;
+  background: linear-gradient(120deg, #1e3a8a, var(--primary-green) 60%, #7c3aed);
+}
+
+.prayer-next strong {
+  display: block;
+  font-size: 18px;
+  margin-top: 2px;
+}
+
+.prayer-times {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.prayer-times li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 4px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background-color: var(--soft-bg);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.prayer-icon {
+  font-size: 20px;
+}
+
+.prayer-times li strong {
+  font-size: 15px;
+  color: var(--text-dark);
+}
+
+.prayer-times li small {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.prayer-times li.passed {
+  opacity: 0.55;
+}
+
+.prayer-times li.current {
+  border-color: #86efac;
+  background-color: #f0fdf4;
+  color: #15803d;
+}
+
+.prayer-times li.next {
+  border-color: var(--primary-green);
+  background-color: var(--light-green-bg);
+  color: var(--primary-green);
+  box-shadow: 0 0 0 2px rgba(46, 155, 90, 0.2);
+}
+
+.prayer-card-foot {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 12.5px;
+}
+
+.settings-note {
+  margin: 10px 0 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  background-color: var(--light-green-bg);
+  color: var(--primary-green);
+}
+
+@media (max-width: 640px) {
+  .prayer-times {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .next-prayer-banner {
+    flex-wrap: wrap;
+  }
+
+  .next-prayer-banner .countdown {
+    width: 100%;
+    text-align: center;
+  }
+
+  .prayer-next {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .prayer-empty {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* ----- الوضع الداكن ----- */
+html[data-theme="dark"] .prayer-times li {
+  background-color: var(--bg-main);
+  border-color: var(--border-color);
+  color: var(--text-muted);
+}
+
+html[data-theme="dark"] .prayer-times li strong {
+  color: var(--text-dark);
+}
+
+html[data-theme="dark"] .prayer-times li.current {
+  background-color: rgba(22, 163, 74, 0.12);
+  border-color: #166534;
+  color: #4ade80;
+}
+
+html[data-theme="dark"] .prayer-times li.next {
+  background-color: var(--pill-bg);
+  border-color: var(--primary-green);
+  color: var(--primary-green);
+}
+
+html[data-theme="dark"] .prayer-empty p {
+  color: var(--text-muted);
+}
+
+html[data-theme="dark"] .settings-note {
+  background-color: var(--pill-bg);
+  color: var(--primary-green);
+}

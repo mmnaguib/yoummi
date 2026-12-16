@@ -1,0 +1,598 @@
+/* ==========================================================================
+   layout.css — نظام التصميم (الألوان والمسافات) + هيكل التطبيق
+   الوضع الداكن بيغيّر نفس المتغيرات في theme.css
+   ========================================================================== */
+
+:root {
+  --sidebar-width: 264px;
+  --topbar-height: 64px;
+  --bottom-nav-height: 68px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* ===== الأساس: أبيض دافي + أخضر زمردي غامق + ذهبي ===== */
+  --bg-main: #f6f5f1;
+  --bg-card: #ffffff;
+  --surface: #ffffff;
+  --soft-bg: #f1efe9;
+  --bg-elevated: #fbfaf7;
+
+  --primary-green: #0f7a55;
+  --primary-strong: #0b5e42;
+  --primary-soft: #7cc7a5;
+  --primary-ink: #083d2c;
+  --light-green-bg: #e9f4ee;
+  --pill-bg: #e1f0e8;
+  --pill-hover: #cfe7da;
+  --track: #e8e5dc;
+
+  --text-dark: #17211c;
+  --text-body: #36413b;
+  --text-muted: #6f7a73;
+  --text-faint: #9aa39d;
+  --border-color: #e8e5dd;
+  --border-strong: #d9d5ca;
+
+  /* ألوان مساعدة (نفسها في الوضعين) */
+  --accent-blue: #3b6fd8;
+  --accent-purple: #7c5cd6;
+  --accent-gold: #c8963e;
+  --accent-teal: #129a8a;
+  --accent-rose: #d4577a;
+  --danger: #d64545;
+  --danger-soft: #fdeeee;
+  --warning: #d48b1f;
+  --warning-soft: #fdf4e4;
+
+  /* خلفيات ملونة خفيفة للكروت */
+  --tint-green: linear-gradient(140deg, rgba(15, 122, 85, 0.09), rgba(15, 122, 85, 0.015));
+  --tint-blue: linear-gradient(140deg, rgba(59, 111, 216, 0.09), rgba(59, 111, 216, 0.015));
+  --tint-purple: linear-gradient(140deg, rgba(124, 92, 214, 0.1), rgba(124, 92, 214, 0.015));
+  --tint-gold: linear-gradient(140deg, rgba(200, 150, 62, 0.12), rgba(200, 150, 62, 0.02));
+
+  --hero-gradient: radial-gradient(120% 140% at 100% 0%, #16946a 0%, #0c6b4c 45%, #073f2e 100%);
+
+  --radius-sm: 10px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  --shadow-xs: 0 1px 2px rgba(23, 33, 28, 0.05);
+  --shadow-sm: 0 1px 2px rgba(23, 33, 28, 0.04), 0 2px 8px rgba(23, 33, 28, 0.04);
+  --shadow-md: 0 12px 32px -8px rgba(23, 33, 28, 0.16);
+  --shadow-lg: 0 24px 60px -12px rgba(23, 33, 28, 0.22);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --font: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  direction: rtl;
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.6;
+  background-color: var(--bg-main);
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* ============ الهيكل العام ============ */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.app-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding: 28px 32px 48px;
+}
+
+/* ============ السايدبار ============ */
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border-inline-end: 1px solid var(--border-color);
+  z-index: 40;
+}
+
+.sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 20px 14px;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-dark);
+  text-decoration: none;
+}
+
+.brand-logo img {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  box-shadow: 0 6px 14px -6px rgba(12, 90, 68, 0.6);
+}
+
+.brand-logo h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.brand-logo small {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-top: -4px;
+}
+
+.sidebar-close {
+  display: none;
+}
+
+.sidebar-nav {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.sidebar-nav:hover {
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.nav-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nav-section-title {
+  font-size: 11.5px;
+  color: var(--text-faint);
+  margin: 16px 12px 6px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  text-decoration: none;
+  color: var(--text-body);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: start;
+  cursor: pointer;
+  transition:
+    background-color 0.18s var(--ease),
+    color 0.18s var(--ease);
+}
+
+.nav-item .nav-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--soft-bg);
+  color: var(--text-muted);
+  font-size: 15px;
+  transition: inherit;
+}
+
+.nav-item:hover {
+  background-color: var(--soft-bg);
+  color: var(--text-dark);
+}
+
+.nav-item.active {
+  background-color: var(--light-green-bg);
+  color: var(--primary-strong);
+  font-weight: 600;
+}
+
+.nav-item.active .nav-icon {
+  background: var(--primary-green);
+  color: #fff;
+  box-shadow: 0 6px 14px -6px rgba(15, 122, 85, 0.7);
+}
+
+.nav-item.disabled {
+  color: var(--text-muted);
+  opacity: 0.7;
+  cursor: default;
+}
+
+.soon-badge {
+  margin-inline-start: auto;
+  font-size: 10px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--soft-bg);
+  border: 1px solid var(--border-color);
+}
+
+.sidebar-foot {
+  flex-shrink: 0;
+  padding: 12px 14px 18px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 14px;
+  text-decoration: none;
+  color: inherit;
+  transition: background 0.18s var(--ease);
+}
+
+.sidebar-user:hover {
+  background: var(--soft-bg);
+}
+
+.sidebar-user strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-user small {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.nav-item.logout {
+  color: var(--danger);
+}
+
+.nav-item.logout .nav-icon {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.nav-item.logout:hover {
+  background: var(--danger-soft);
+}
+
+.sidebar-backdrop {
+  display: none;
+}
+
+/* ============ الشريط العلوي ============ */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  min-height: var(--topbar-height);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 32px;
+  background: color-mix(in srgb, var(--bg-main) 82%, transparent);
+  backdrop-filter: saturate(1.4) blur(14px);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s var(--ease);
+}
+
+.topbar.scrolled {
+  border-bottom-color: var(--border-color);
+}
+
+.topbar-start {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.topbar-brand {
+  display: none;
+}
+
+.user-welcome {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.user-welcome h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-welcome p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-btn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--bg-card);
+  color: var(--text-body);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.18s var(--ease);
+}
+
+.icon-btn:hover {
+  background: var(--light-green-bg);
+  border-color: var(--primary-soft);
+  color: var(--primary-strong);
+}
+
+.icon-btn .dot {
+  position: absolute;
+  top: 9px;
+  inset-inline-end: 9px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+  box-shadow: 0 0 0 2px var(--bg-card);
+}
+
+.icon-btn.logout-btn:hover {
+  background: var(--danger-soft);
+  border-color: #efb3b3;
+  color: var(--danger);
+}
+
+.menu-btn {
+  display: none;
+}
+
+/* ============ الشريط السفلي (موبايل) ============ */
+.bottom-nav {
+  display: none;
+}
+
+/* ============ الموبايل ============ */
+@media (max-width: 900px) {
+  .sidebar {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: min(300px, 86vw);
+    transform: translateX(105%);
+    transition: transform 0.32s var(--ease);
+    box-shadow: var(--shadow-lg);
+    border-radius: 0 0 0 0;
+    padding-top: var(--safe-top);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-close {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 12px;
+    background: var(--soft-bg);
+    color: var(--text-dark);
+    cursor: pointer;
+  }
+
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 35;
+    background: rgba(10, 20, 15, 0.42);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s var(--ease);
+  }
+
+  .sidebar-backdrop.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .topbar {
+    padding: calc(var(--safe-top) + 8px) 16px 8px;
+    min-height: calc(var(--topbar-height) + var(--safe-top));
+  }
+
+  .topbar .desktop-only {
+    display: none !important;
+  }
+
+  .user-welcome p {
+    display: block;
+    font-size: 12px;
+  }
+
+  .user-welcome h3 {
+    font-size: 15px;
+  }
+
+  .app-main {
+    padding: 8px 16px calc(var(--bottom-nav-height) + var(--safe-bottom) + 28px);
+  }
+
+  /* الشريط السفلي */
+  .bottom-nav {
+    position: fixed;
+    z-index: 32;
+    inset-inline: 12px;
+    bottom: calc(10px + var(--safe-bottom));
+    height: var(--bottom-nav-height);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: center;
+    padding: 0 6px;
+    background: color-mix(in srgb, var(--bg-card) 90%, transparent);
+    backdrop-filter: saturate(1.5) blur(18px);
+    -webkit-backdrop-filter: saturate(1.5) blur(18px);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    box-shadow: 0 18px 40px -16px rgba(10, 30, 20, 0.35);
+  }
+
+  .bottom-nav a,
+  .bottom-nav button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    height: 100%;
+    border: none;
+    background: none;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 11px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .bottom-nav .bn-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 30px;
+    border-radius: 999px;
+    transition:
+      background 0.2s var(--ease),
+      color 0.2s var(--ease),
+      transform 0.2s var(--ease);
+  }
+
+  .bottom-nav .active {
+    color: var(--primary-strong);
+    font-weight: 600;
+  }
+
+  .bottom-nav .active .bn-icon {
+    background: var(--light-green-bg);
+    color: var(--primary-green);
+  }
+
+  .bottom-nav a:active .bn-icon,
+  .bottom-nav button:active .bn-icon {
+    transform: scale(0.9);
+  }
+}
+
+@media (max-width: 380px) {
+  .app-main {
+    padding-inline: 12px;
+  }
+  .bottom-nav {
+    inset-inline: 8px;
+  }
+}

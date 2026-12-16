@@ -1,0 +1,1003 @@
+/* ============ صفحة الرئيسية ============
+   كل القواعد هنا جوه .page.dashboard عشان ماتأثرش على باقي الصفحات.
+   الألوان (--primary-green ...) متعرفة في layout.css ومتغيرة للوضع الداكن في theme.css */
+
+.page.dashboard {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-family: var(--font);
+  color: var(--text-dark);
+}
+
+/* ============ البانر ============ */
+.page.dashboard .dashboardBg {
+  width: 100%;
+  min-height: 170px;
+  border-radius: 18px;
+  background: url("../images/mosque.jfif") center 35% / cover no-repeat;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.page.dashboard .banner-overlay {
+  min-height: 170px;
+  background: linear-gradient(
+    90deg,
+    rgba(235, 200, 145, 0.85) 0%,
+    rgba(220, 215, 195, 0.3) 50%,
+    rgba(30, 48, 35, 0.88) 100%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 40px;
+}
+
+.page.dashboard .banner-date {
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+}
+
+.page.dashboard .date-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.page.dashboard .date-row.hijri {
+  font-size: 13.5px;
+  opacity: 0.92;
+}
+
+.page.dashboard .banner-chip {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(4px);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-shadow: none;
+}
+
+.page.dashboard .banner-quote {
+  text-align: center;
+  color: #3d2c1d;
+}
+.banner-quote {
+  width: 29%;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+.page.dashboard .banner-quote h2 {
+  margin: 0;
+}
+
+/* ============ تنبيه الخطأ ============ */
+.page.dashboard .dash-alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #fdecea;
+  color: #8a2a24;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ============ الشبكة ============ */
+.page.dashboard .grid-row-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.page.dashboard .grid-row-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 18px;
+}
+
+/* ============ الكروت ============ */
+.page.dashboard .dash-card {
+  background: var(--bg-card);
+  border-radius: 18px;
+  padding: 18px 20px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.page.dashboard .dash-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.page.dashboard .card-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+}
+
+.page.dashboard .card-header h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.page.dashboard .header-badge {
+  position: absolute;
+  inset-inline-end: 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--light-green-bg);
+  color: var(--primary-green);
+}
+
+.page.dashboard .icon-green {
+  color: var(--primary-green);
+}
+.page.dashboard .icon-gold {
+  color: #d4a017;
+}
+.page.dashboard .icon-brown {
+  color: #8d6e63;
+}
+
+.page.dashboard .pill-btn {
+  background: var(--pill-bg);
+  color: var(--text-dark);
+  border: none;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.page.dashboard .pill-btn:hover {
+  background: var(--pill-hover);
+}
+
+.page.dashboard .empty-text {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+  padding: 10px 0;
+}
+
+.page.dashboard .empty-text.success {
+  color: var(--primary-green);
+  font-weight: 700;
+}
+
+.page.dashboard .empty-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  padding: 12px 0;
+}
+
+.page.dashboard .empty-card p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* حالة التحميل: نبض خفيف للأرقام */
+.page.dashboard.is-loading .circular-progress span,
+.page.dashboard.is-loading .stat-tile strong {
+  animation: dash-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes dash-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* ============ الدواير ============ */
+.page.dashboard .circular-progress {
+  --size: 84px;
+  width: var(--size);
+  height: var(--size);
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--primary-green) var(--progress, 0%),
+    var(--track) 0
+  );
+  display: grid;
+  place-items: center;
+  position: relative;
+  transition: background 0.6s ease;
+}
+
+.page.dashboard .circular-progress.big {
+  --size: 96px;
+}
+
+.page.dashboard .circular-progress::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  background: var(--bg-card);
+}
+
+.page.dashboard .circular-progress span {
+  position: relative;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+/* شريط تقدم أفقي */
+.page.dashboard .line-progress {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--track);
+  overflow: hidden;
+}
+
+.page.dashboard .line-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--primary-soft), var(--primary-green));
+  transition: width 0.6s ease;
+}
+
+/* ============ القرآن: كل ورد في سطر لوحده ============ */
+.page.dashboard .quran-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.page.dashboard .quran-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--soft-bg);
+}
+
+.page.dashboard .quran-list li.done {
+  background: var(--light-green-bg);
+}
+
+.page.dashboard .circular-progress.mini {
+  --size: 44px;
+}
+
+.page.dashboard .circular-progress.mini::before {
+  inset: 5px;
+}
+
+.page.dashboard .circular-progress.mini span {
+  font-size: 11px;
+}
+
+.page.dashboard .quran-item-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.page.dashboard .quran-item-info .item-title {
+  font-size: 13.5px;
+  font-weight: 800;
+}
+
+.page.dashboard .quran-item-info small {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.page.dashboard .quran-streak {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: #d9822b;
+}
+
+/* ============ مواقيت الصلاة (النسخة المختصرة) ============ */
+.page.dashboard .pt-compact {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.page.dashboard .pt-next {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  color: #fff;
+  background: linear-gradient(
+    120deg,
+    #3f6b3d,
+    var(--primary-green) 60%,
+    #86ad82
+  );
+}
+
+.page.dashboard .pt-next-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 20px;
+}
+
+.page.dashboard .pt-next-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.page.dashboard .pt-next-info small {
+  font-size: 11.5px;
+  opacity: 0.85;
+}
+
+.page.dashboard .pt-next-info strong {
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.page.dashboard .pt-next .countdown {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.page.dashboard .pt-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.page.dashboard .pt-list li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 7px 4px;
+  border-radius: 10px;
+  background: var(--soft-bg);
+  border: 1px solid transparent;
+  font-size: 12px;
+}
+
+.page.dashboard .pt-list li .pt-name {
+  font-weight: 700;
+}
+
+.page.dashboard .pt-list li strong {
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.page.dashboard .pt-list li.passed {
+  opacity: 0.5;
+}
+
+.page.dashboard .pt-list li.sunrise {
+  color: var(--text-muted);
+}
+
+.page.dashboard .pt-list li.current {
+  background: var(--light-green-bg);
+  border-color: var(--primary-green);
+}
+
+.page.dashboard .pt-list li.next {
+  border-color: var(--primary-green);
+  border-style: dashed;
+  color: var(--primary-green);
+}
+
+.page.dashboard .pt-city {
+  margin: 0;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.page.dashboard .pt-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.page.dashboard .pt-empty span {
+  font-size: 30px;
+}
+
+.page.dashboard .pt-empty p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ============ الإنجاز ============ */
+.page.dashboard .achievement-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 12px;
+}
+
+.page.dashboard .achievement-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.page.dashboard .completed-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 800;
+}
+
+.page.dashboard .check-circle {
+  background: var(--primary-green);
+  color: #fff;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font-size: 11px;
+}
+
+.page.dashboard .motivation-text,
+.page.dashboard .streak-text {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.page.dashboard .streak-text {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #d9822b;
+  font-weight: 700;
+}
+
+.page.dashboard .week-chart {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-top: auto;
+  /* الأيام من القديم للجديد شمال ← يمين مش مهم هنا، بس نخليها زي التقويم العربي */
+  direction: ltr;
+}
+
+.page.dashboard .week-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.page.dashboard .week-track {
+  width: 100%;
+  max-width: 18px;
+  height: 48px;
+  border-radius: 6px;
+  background: var(--track);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.page.dashboard .week-bar {
+  width: 100%;
+  border-radius: 6px;
+  background: #9fbf9c;
+  transition: height 0.6s ease;
+}
+
+.page.dashboard .week-col.today .week-bar {
+  background: var(--primary-green);
+}
+
+.page.dashboard .week-col small {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.page.dashboard .week-col.today small {
+  color: var(--primary-green);
+  font-weight: 800;
+}
+
+.page.dashboard .week-caption {
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ============ الأذكار ============ */
+.page.dashboard .azkar-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.page.dashboard .sebha-box {
+  width: 110px;
+  height: 130px;
+  border-radius: 12px;
+  flex-shrink: 0;
+  background: url("../images/sibha.jfif") center / cover no-repeat;
+}
+
+.page.dashboard .azkar-text {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.page.dashboard .zikr-main {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.page.dashboard .zikr-sub {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.page.dashboard .zikr-count {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+/* ============ القوايم ============ */
+.page.dashboard .items-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.page.dashboard .list-item {
+  background: var(--soft-bg);
+  padding: 8px 14px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.page.dashboard .item-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.page.dashboard .item-count {
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--primary-green);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.page.dashboard .status-dot {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-color);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.page.dashboard .status-dot:hover:not(:disabled) {
+  border-color: var(--primary-green);
+  background: var(--light-green-bg);
+}
+
+.page.dashboard .status-dot:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.page.dashboard .category-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--soft-bg);
+  color: inherit;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.page.dashboard .category-row:hover {
+  background: var(--light-green-bg);
+}
+
+.page.dashboard .category-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.page.dashboard .category-top strong {
+  flex-shrink: 0;
+  font-size: 12.5px;
+  color: var(--primary-green);
+}
+
+.page.dashboard .card-footer-center {
+  text-align: center;
+}
+
+.page.dashboard .star-note {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+/* ============ إحصائيات 30 يوم ============ */
+.page.dashboard .stats-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 20px;
+  align-items: center;
+}
+
+.page.dashboard .stats-summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.page.dashboard .stat-tiles {
+  flex: 1;
+  display: grid;
+  gap: 8px;
+}
+
+.page.dashboard .stat-tile {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--soft-bg);
+}
+
+.page.dashboard .stat-tile strong {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--primary-green);
+}
+
+.page.dashboard .stat-tile span {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.page.dashboard .top-habits {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.page.dashboard .top-habits li {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* ============ معلومة ============ */
+.page.dashboard .info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.8fr;
+  gap: 16px;
+  align-items: center;
+}
+
+.page.dashboard .info-col h5 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+
+.page.dashboard .info-col p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.page.dashboard .border-right {
+  border-inline-start: 1px solid var(--border-color);
+  padding-inline-start: 16px;
+}
+
+.page.dashboard .quote-box {
+  background: var(--light-green-bg);
+  padding: 14px;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.page.dashboard .quote-box p {
+  margin: 0 0 2px;
+}
+
+/* ============ إجراءات سريعة ============ */
+.page.dashboard .actions-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.page.dashboard .action-box {
+  background: var(--soft-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 14px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-dark);
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.page.dashboard .action-box:hover {
+  background: var(--light-green-bg);
+  border-color: var(--primary-green);
+  color: var(--primary-green);
+}
+
+/* ============ الشاشات الصغيرة ============ */
+@media (max-width: 1200px) {
+  .page.dashboard .grid-row-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .page.dashboard .grid-row-3,
+  .page.dashboard .grid-row-bottom,
+  .page.dashboard .stats-body,
+  .page.dashboard .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page.dashboard .border-right {
+    border-inline-start: none;
+    padding-inline-start: 0;
+  }
+
+  .page.dashboard .banner-overlay {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+  }
+
+  .page.dashboard .banner-quote {
+    align-self: flex-end;
+  }
+}
+
+/* ============ تفصيل الإنجاز ============ */
+.page.dashboard .split-lines {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.page.dashboard .split-lines span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--soft-bg);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+/* ============ المهام في الرئيسية ============ */
+.page.dashboard .quick-add {
+  display: flex;
+  gap: 6px;
+}
+
+.page.dashboard .quick-add input {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px dashed var(--primary-green);
+  background: transparent;
+  color: var(--text-dark);
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.page.dashboard .quick-add input:focus {
+  border-style: solid;
+}
+
+.page.dashboard .quick-add button {
+  width: 34px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 10px;
+  background: var(--primary-green);
+  color: #fff;
+  cursor: pointer;
+}
+
+.page.dashboard .quick-add button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.page.dashboard .list-item.done {
+  opacity: 0.6;
+}
+
+.page.dashboard .list-item.done .item-title {
+  text-decoration: line-through;
+}
+
+.page.dashboard .list-item.prio-High {
+  box-shadow: inset -3px 0 0 #d9534f;
+}
+
+.page.dashboard .list-item .item-title {
+  flex: 1;
+}
+
+.page.dashboard .item-time {
+  flex-shrink: 0;
+  font-size: 11.5px;
+  color: var(--primary-green);
+}
+
+.page.dashboard .status-dot {
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 11px;
+}
+
+.page.dashboard .status-dot.checked {
+  background: var(--primary-green);
+  border-color: var(--primary-green);
+}
+
+/* أزرار كارت الأذكار (كمّل أذكارك + السبحة) */
+.page.dashboard .azkar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* كارت الورد القرآني (موديول القرآن) */
+.page.dashboard .quran-progress-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+}
+.page.dashboard .quran-progress-body .quran-item-info {
+  align-items: center;
+}
+.page.dashboard .quran-card .card-footer-center {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}

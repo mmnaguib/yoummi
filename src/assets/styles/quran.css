@@ -1,0 +1,561 @@
+@import url("https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap");
+
+/* ============ صفحة القرآن ============ */
+.q-hero {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 18px;
+}
+@media (max-width: 1000px) {
+  .q-hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+.q-goal-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.q-ring {
+  --progress: 0%;
+  position: relative;
+  flex-shrink: 0;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: conic-gradient(var(--primary-green) var(--progress), var(--track) 0);
+  display: grid;
+  place-items: center;
+}
+.q-ring::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: var(--bg-card);
+}
+.q-ring span {
+  position: relative;
+  font-size: 24px;
+  font-weight: 800;
+}
+.q-ring small {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.q-goal-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.q-goal-edit {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+.q-goal-edit input,
+.q-search,
+.q-jump input,
+.q-jump select {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--soft-bg);
+  color: var(--text-dark);
+  font: inherit;
+  font-size: 13.5px;
+}
+.q-goal-edit input {
+  width: 70px;
+}
+
+.q-bookmark-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: inherit;
+  text-decoration: none;
+  transition: box-shadow 0.15s ease;
+}
+.q-bookmark-card:hover {
+  box-shadow: var(--shadow-md);
+}
+.q-bookmark-card > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.q-bookmark-card .muted {
+  margin: 0;
+}
+.q-bookmark-icon {
+  font-size: 34px;
+}
+.q-week-card .w-week-bars {
+  height: 80px;
+}
+
+/* فهرس السور */
+.q-search {
+  width: 100%;
+  margin-bottom: 14px;
+  padding: 10px 14px;
+}
+.q-surah-grid,
+.q-juz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+}
+.q-surah-card,
+.q-juz-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background: var(--soft-bg);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s ease;
+}
+.q-surah-card:hover,
+.q-juz-card:hover {
+  border-color: var(--primary-green);
+}
+.q-surah-card > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.q-surah-card small,
+.q-juz-card small {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.q-surah-num {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--pill-bg);
+  color: var(--primary-green);
+  font-weight: 700;
+  font-size: 13px;
+}
+.q-surah-page {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.q-juz-card {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+/* ============ القارئ (المصحف) ============ */
+.q-reader {
+  max-width: 1240px;
+}
+.q-reader-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 10px 16px;
+  flex-wrap: wrap;
+}
+.q-reader-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.q-reader-title small {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.q-jump {
+  display: flex;
+  gap: 6px;
+}
+.q-jump input {
+  width: 80px;
+}
+.q-jump select {
+  max-width: 150px;
+}
+.q-center {
+  text-align: center;
+  padding: 40px 0;
+}
+
+/* ---- المسرح والكتاب ---- */
+.mushaf-stage {
+  --paper: #fffcf2;
+  --paper-back: #f5ecd3;
+  --frame: #c9a94a;
+  --ink: #1f2a1f;
+  display: flex;
+  justify-content: center;
+  padding: 6px 0 14px;
+}
+html[data-theme="dark"] .mushaf-stage {
+  --paper: #232a23;
+  --paper-back: #1c221c;
+  --frame: #8f7a3a;
+  --ink: #e8eee8;
+}
+
+.mushaf-book {
+  position: relative;
+  display: flex;
+  flex-direction: row; /* RTL: أول عنصر (اليمين) على اليمين */
+  /* الـ perspective على الكتاب نفسه عشان الورقة (ابنه المباشر) تتقلب 3D */
+  perspective: 2600px;
+  border-radius: 14px;
+  box-shadow: 0 14px 30px rgba(60, 45, 10, 0.18), 0 2px 6px rgba(60, 45, 10, 0.08);
+}
+.mushaf-book.spread {
+  /* صفحتين، كل صفحة نسبتها 0.68 زي مصحف المدينة، والطول على قد الشاشة */
+  width: min(100%, calc((100vh - 200px) * 1.36));
+  aspect-ratio: 1.36;
+}
+.mushaf-book.single {
+  width: min(100%, calc((100vh - 190px) * 0.68));
+  aspect-ratio: 0.68;
+  overflow: hidden; /* الورقة اللي بتتقلب بتخرج برّه */
+  perspective: 1600px;
+  touch-action: pan-y;
+}
+
+.mushaf-slot {
+  position: relative;
+  flex: 1;
+  height: 100%;
+  min-width: 0;
+}
+
+/* ---- الورقة ---- */
+.mushaf-page {
+  position: relative;
+  height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 4.2% 5%;
+  overflow: hidden;
+}
+.mushaf-page.right {
+  border-radius: 4px 14px 14px 4px;
+  /* ظل الكعب ناحية النص */
+  background-image: linear-gradient(to left, transparent 88%, rgba(120, 90, 20, 0.14));
+}
+.mushaf-page.left {
+  border-radius: 14px 4px 4px 14px;
+  background-image: linear-gradient(to right, transparent 88%, rgba(120, 90, 20, 0.14));
+}
+.mushaf-page.single {
+  border-radius: 4px 14px 14px 4px;
+  background-image: linear-gradient(to left, transparent 92%, rgba(120, 90, 20, 0.12));
+}
+.mushaf-spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: linear-gradient(to bottom, rgba(120, 90, 20, 0.05), rgba(120, 90, 20, 0.3), rgba(120, 90, 20, 0.05));
+  pointer-events: none;
+}
+
+/* البرواز الذهبي */
+.mushaf-frame {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border: 3px double var(--frame);
+  border-radius: 6px;
+  padding: 2% 4%;
+  box-shadow: inset 0 0 0 4px rgba(201, 169, 74, 0.12);
+}
+.mushaf-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: clamp(10px, 1.1vw, 13px);
+  color: #8a6d1f;
+  border-bottom: 1px solid rgba(201, 169, 74, 0.45);
+  padding-bottom: 3px;
+  margin-bottom: 4px;
+}
+.mushaf-body {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.mushaf-text {
+  font-family: "Amiri Quran", "Amiri", "Traditional Arabic", serif;
+  line-height: 2.05;
+}
+.mushaf-ayat {
+  margin: 0;
+  text-align: justify;
+  text-align-last: center;
+}
+.mushaf-marker {
+  color: #8a6d1f;
+  font-size: 0.82em;
+  white-space: nowrap;
+}
+.mushaf-surah + .mushaf-surah {
+  margin-top: 0.3em;
+}
+.mushaf-surah-title {
+  margin: 0.15em 0 0.2em;
+  padding: 0.12em 0;
+  text-align: center;
+  border: 2px double var(--frame);
+  border-radius: 8px;
+  background: linear-gradient(90deg, transparent, rgba(201, 169, 74, 0.16), transparent);
+  color: #7a5e14;
+  font-size: 0.95em;
+}
+html[data-theme="dark"] .mushaf-surah-title,
+html[data-theme="dark"] .mushaf-head,
+html[data-theme="dark"] .mushaf-marker {
+  color: #d9bf72;
+}
+.mushaf-basmala {
+  margin: 0 0 0.1em;
+  text-align: center;
+}
+.mushaf-num {
+  display: flex;
+  justify-content: center;
+  padding-top: 3px;
+}
+.mushaf-num span {
+  min-width: 34px;
+  padding: 1px 10px;
+  border: 1px solid var(--frame);
+  border-radius: 999px;
+  font-size: clamp(10px, 1vw, 12px);
+  text-align: center;
+  color: #8a6d1f;
+}
+.mushaf-loading {
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* ---- ركن الورقة (بيترفع شوية مع الـ hover) ---- */
+.mushaf-peel {
+  position: absolute;
+  bottom: 0;
+  width: 22px;
+  height: 22px;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  z-index: 2;
+  filter: drop-shadow(0 -2px 3px rgba(0, 0, 0, 0.18));
+  transition: width 0.25s ease, height 0.25s ease;
+}
+.mushaf-peel.left {
+  left: 0;
+  border-radius: 0 14px 0 0;
+  background: linear-gradient(to top right, var(--bg-main) 50%, var(--paper-back) 50%);
+}
+.mushaf-peel.right {
+  right: 0;
+  border-radius: 14px 0 0 0;
+  background: linear-gradient(to top left, var(--bg-main) 50%, var(--paper-back) 50%);
+}
+.mushaf-slot:hover .mushaf-peel,
+.mushaf-peel:focus-visible {
+  width: 54px;
+  height: 54px;
+}
+.mushaf-peel:active {
+  width: 70px;
+  height: 70px;
+}
+
+/* ---- الورقة اللي بتتقلب ---- */
+.mushaf-leaf {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  z-index: 5;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+/* التالية: الورقة الشمال بتتقلب على الكعب لليمين */
+.mushaf-leaf.from-left {
+  left: 0;
+  transform-origin: right center;
+  animation: mushaf-flip-next 0.8s cubic-bezier(0.45, 0.05, 0.35, 1) forwards;
+}
+/* السابقة: الورقة اليمين بتتقلب على الكعب للشمال */
+.mushaf-leaf.from-right {
+  right: 0;
+  transform-origin: left center;
+  animation: mushaf-flip-prev 0.8s cubic-bezier(0.45, 0.05, 0.35, 1) forwards;
+}
+/* الموبايل: الكعب على اليمين والورقة كلها بتتقلب */
+.mushaf-leaf.single-leaf {
+  width: 100%;
+}
+.mushaf-leaf.single-leaf.prev {
+  animation-direction: reverse;
+}
+
+.mushaf-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.mushaf-face.back {
+  transform: rotateY(180deg);
+}
+.mushaf-face.blank {
+  background: var(--paper-back);
+  border-radius: 14px 4px 4px 14px;
+}
+/* الضوء والظل على الورقة وهي بتتقلب */
+.mushaf-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  animation: mushaf-shade 0.8s ease forwards;
+}
+.mushaf-face.front::after {
+  background: linear-gradient(to left, rgba(0, 0, 0, 0.28), transparent 70%);
+}
+.mushaf-face.back::after {
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.25), transparent 70%);
+}
+
+/*
+ * الركن اللي تحت بيترفع الأول: محور الدوران مايل شوية (rotate3d)
+ * فالجزء السفلي بيتحرك قبل اللي فوق، وبعدين الورقة بتتعدل وتنزل مفرودة.
+ */
+@keyframes mushaf-flip-next {
+  0% {
+    transform: rotateY(0deg);
+  }
+  18% {
+    transform: rotate3d(-0.22, 1, 0, 24deg);
+  }
+  55% {
+    transform: rotate3d(-0.1, 1, 0, 110deg);
+  }
+  100% {
+    transform: rotateY(180deg);
+  }
+}
+@keyframes mushaf-flip-prev {
+  0% {
+    transform: rotateY(0deg);
+  }
+  18% {
+    transform: rotate3d(0.22, 1, 0, -24deg);
+  }
+  55% {
+    transform: rotate3d(0.1, 1, 0, -110deg);
+  }
+  100% {
+    transform: rotateY(-180deg);
+  }
+}
+@keyframes mushaf-shade {
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---- التحكم تحت ---- */
+.q-reader-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 760px;
+  margin: 4px auto 0;
+}
+.q-reader-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+.q-reader-center .muted {
+  margin: 0;
+}
+.q-credit {
+  text-align: center;
+  font-size: 11.5px;
+}
+@media (max-width: 640px) {
+  .q-reader-bar {
+    padding: 8px 10px;
+  }
+  .q-jump select {
+    max-width: 110px;
+  }
+  .mushaf-page {
+    padding: 3.5% 3.5%;
+  }
+}
+
+/* ============ كارت القرآن المختصر (يومي) ============ */
+.q-mini {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.q-mini .q-ring {
+  width: 70px;
+  height: 70px;
+}
+.q-mini .q-ring span {
+  font-size: 18px;
+}
+.q-mini-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.q-mini-info .muted {
+  margin: 0;
+}
+.q-mini-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}

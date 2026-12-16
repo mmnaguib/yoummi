@@ -1,0 +1,520 @@
+/* ============ إحصائياتي ============ */
+
+/* ألوان السلاسل: أول 3 خانات من الباليتة المختبرة لعمى الألوان (فاتح / داكن) */
+.st-page {
+  --st-s1: #257de0;
+  --st-s2: #f47230;
+  --st-s3: #00b894;
+  --st-heat-0: var(--track);
+}
+html[data-theme="dark"] .st-page {
+  --st-s1: #338ced;
+  --st-s2: #e76624;
+  --st-s3: #00a888;
+}
+
+.st-title-icon {
+  color: var(--primary-green);
+  vertical-align: -4px;
+}
+
+/* ---------- فلتر الفترة (صف واحد فوق كل الرسوم) ---------- */
+.st-filter {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 18px;
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  max-width: 100%;
+  overflow-x: auto;
+}
+.st-filter button {
+  flex-shrink: 0;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.st-filter button.selected {
+  background: var(--primary-green);
+  color: #fff;
+}
+
+.st-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  transition: opacity 0.2s ease;
+}
+.st-body.loading {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* ---------- الأقسام ---------- */
+.st-section {
+  padding: 20px 22px;
+}
+.st-h2 {
+  margin: 0 0 16px;
+  font-size: 18px;
+  font-weight: 800;
+}
+.st-h3,
+.st-subhead h3 {
+  margin: 0 0 10px;
+  font-size: 14.5px;
+  font-weight: 700;
+}
+.st-subhead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 6px 0 8px;
+}
+.st-subhead h3 {
+  margin: 0;
+}
+.st-note {
+  font-size: 12.5px;
+}
+.st-foot {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+}
+.st-grid-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 26px;
+}
+.st-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+}
+
+/* ---------- المؤشرات ---------- */
+.st-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.st-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--soft-bg);
+  border: 1px solid var(--border-color);
+}
+.st-kpi-label {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.st-kpi-value {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--text-dark);
+}
+.st-kpi small {
+  font-size: 11.5px;
+}
+.st-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.st-delta.up {
+  color: var(--primary-green);
+}
+.st-delta.down {
+  color: var(--danger);
+}
+.st-delta.same {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* ---------- الليجند وزرار الجدول ---------- */
+.st-legend {
+  display: flex;
+  gap: 14px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.st-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.st-legend i {
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+}
+.st-table-btn {
+  margin-inline-start: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.st-table-btn:hover {
+  color: var(--primary-green);
+  border-color: var(--primary-green);
+}
+.st-table-wrap {
+  max-height: 300px;
+  overflow: auto;
+}
+.st-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.st-table th,
+.st-table td {
+  padding: 7px 10px;
+  text-align: start;
+  border-bottom: 1px solid var(--border-color);
+}
+.st-table th {
+  position: sticky;
+  top: 0;
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+/* ---------- الرسوم (SVG) ---------- */
+.st-chart {
+  position: relative;
+  width: 100%;
+  touch-action: pan-y;
+}
+.st-chart svg {
+  display: block;
+  overflow: visible;
+  /* الإحداثيات محسوبة مقلوبة (RTL) يدوياً، فالـ SVG نفسه LTR عشان text-anchor يشتغل صح */
+  direction: ltr;
+}
+.st-grid {
+  stroke: var(--border-color);
+  stroke-width: 1;
+}
+.st-axis {
+  fill: var(--text-muted);
+  font-size: 11px;
+  font-family: inherit;
+}
+.st-cross {
+  stroke: var(--text-muted);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+.st-dot {
+  stroke: var(--bg-card);
+  stroke-width: 2;
+}
+.st-rest {
+  fill: var(--track);
+}
+.st-dim {
+  opacity: 0.45;
+}
+.st-target {
+  stroke: var(--text-muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+.st-target-label {
+  font-weight: 700;
+}
+
+.st-tip {
+  position: absolute;
+  z-index: 5;
+  transform: translate(-50%, calc(-100% - 8px));
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 140px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.st-tip strong {
+  font-size: 12.5px;
+  margin-bottom: 2px;
+}
+.st-tip span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+}
+.st-tip b {
+  color: var(--text-dark);
+}
+.st-tip i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+/* ---------- أشرطة أفقية ---------- */
+.st-barlist {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.st-barlist li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.st-barlist-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13.5px;
+}
+.st-barlist-label {
+  font-weight: 600;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.st-barlist-value {
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.st-barlist-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--track);
+  overflow: hidden;
+}
+.st-barlist-track span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.5s ease;
+}
+.st-barlist small {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+.st-barlist li.highlight .st-barlist-label {
+  color: var(--text-dark);
+}
+.st-medal {
+  margin-inline-end: 4px;
+}
+
+.st-rates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.st-rate {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--soft-bg);
+  border: 1px solid var(--border-color);
+  font-size: 13px;
+}
+.st-rate strong {
+  font-size: 24px;
+  font-weight: 800;
+}
+.st-rate small {
+  font-size: 11.5px;
+}
+
+/* ---------- خريطة الالتزام ---------- */
+.st-heat {
+  position: relative;
+  overflow-x: auto;
+}
+.st-heat-grid {
+  position: relative;
+  display: grid;
+  grid-auto-columns: min-content;
+  justify-content: start;
+}
+.st-heat-day {
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+.st-heat-cell {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--st-heat-0);
+}
+.st-heat-grid .st-heat-cell {
+  cursor: default;
+}
+/* درجات اللون الأخضر (لون واحد من الفاتح للغامق) */
+.st-heat-cell.lv0 {
+  background: var(--track);
+}
+.st-heat-cell.lv1 {
+  background: color-mix(in srgb, var(--primary-green) 30%, var(--track));
+}
+.st-heat-cell.lv2 {
+  background: color-mix(in srgb, var(--primary-green) 55%, var(--track));
+}
+.st-heat-cell.lv3 {
+  background: color-mix(in srgb, var(--primary-green) 78%, var(--track));
+}
+.st-heat-cell.lv4 {
+  background: var(--primary-green);
+}
+.st-heat-cell.lv-1 {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--border-color);
+}
+.st-heat-legend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 10px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+.st-heat-legend > span:nth-child(7) {
+  margin-inline-end: 12px;
+}
+
+/* ---------- الأهداف ---------- */
+.st-split-bar {
+  display: flex;
+  gap: 2px;
+  height: 16px;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+.st-split-bar span {
+  flex-basis: 0;
+}
+.g-done {
+  background: var(--primary-green);
+}
+.g-prog {
+  background: var(--st-s1);
+}
+.g-pend {
+  background: color-mix(in srgb, var(--text-muted) 45%, var(--track));
+}
+.g-fail {
+  background: var(--danger);
+}
+.st-split-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.st-split-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+}
+.st-split-legend i {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+.st-split-legend b {
+  margin-inline-start: auto;
+}
+
+/* ---------- الموبايل ---------- */
+@media (max-width: 1100px) {
+  .st-grid-3 {
+    grid-template-columns: 1fr 1fr;
+  }
+  .st-grid-3 > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 900px) {
+  .st-kpis {
+    grid-template-columns: 1fr 1fr;
+  }
+  .st-grid-2,
+  .st-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .st-section {
+    padding: 16px 14px;
+  }
+  .st-kpi {
+    padding: 12px;
+  }
+  .st-kpi-value {
+    font-size: 22px;
+  }
+  .st-filter {
+    display: flex;
+  }
+  .st-filter button {
+    flex: 1;
+    padding: 8px 10px;
+    font-size: 12.5px;
+  }
+  .st-legend {
+    order: 3;
+    width: 100%;
+  }
+}
+
+/* الفترات الطويلة: الخريطة بعرض الكارت تحت الأشرطة */
+.st-grid-1 {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+.st-heat-wide {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--border-color);
+}

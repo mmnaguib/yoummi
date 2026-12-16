@@ -1,0 +1,317 @@
+/* ============ إعدادات الموقع العامة (بتتطبق على كل الصفحات) ============ */
+
+:root {
+  --surface: #ffffff;
+}
+
+/* حجم الخط: بنكبّر/نصغّر المحتوى كله (الـ CSS كله px) */
+.app-main {
+  zoom: var(--app-zoom, 1);
+}
+
+/* تقليل الحركة */
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* ============ صورة المستخدم ============ */
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  overflow: hidden;
+  background-color: var(--track);
+  color: #ffffff;
+  font-weight: 700;
+  line-height: 1;
+  user-select: none;
+}
+
+.navbar-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 10px;
+  color: #e2e8f0;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.sidebar-profile:hover,
+.sidebar-profile.active {
+  background-color: #1e293b;
+}
+
+.navbar-profile-text {
+  font-size: 20px;
+  color: #fff;
+  display: inline-block;
+  margin-right: 10px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  display: flex;
+  flex-direction: column;
+  line-height: normal;
+}
+
+.navbar-profile-text small {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ============ الوضع الداكن ============ */
+html[data-theme="dark"] {
+  /* داكن دافي مايل للأخضر */
+  --surface: #131b18;
+  --bg-main: #0b110f;
+  --bg-card: #131b18;
+  --bg-elevated: #18221e;
+  --soft-bg: #1a2420;
+  --primary-green: #3ccf8e;
+  --primary-strong: #2fb57a;
+  --primary-soft: #1f6b4b;
+  --primary-ink: #c9f2dd;
+  --light-green-bg: rgba(60, 207, 142, 0.12);
+  --pill-bg: rgba(60, 207, 142, 0.15);
+  --pill-hover: rgba(60, 207, 142, 0.24);
+  --track: #24302b;
+  --text-dark: #eaf0ec;
+  --text-body: #c8d2cc;
+  --text-muted: #8d9b94;
+  --text-faint: #66746d;
+  --border-color: #212c27;
+  --border-strong: #2d3a34;
+  --danger-soft: rgba(214, 69, 69, 0.14);
+  --warning-soft: rgba(212, 139, 31, 0.14);
+  --tint-green: linear-gradient(140deg, rgba(60, 207, 142, 0.14), rgba(60, 207, 142, 0.02));
+  --tint-blue: linear-gradient(140deg, rgba(90, 140, 240, 0.16), rgba(90, 140, 240, 0.02));
+  --tint-purple: linear-gradient(140deg, rgba(150, 120, 240, 0.18), rgba(150, 120, 240, 0.02));
+  --tint-gold: linear-gradient(140deg, rgba(220, 170, 80, 0.16), rgba(220, 170, 80, 0.02));
+  --hero-gradient: radial-gradient(120% 140% at 100% 0%, #11724f 0%, #0a4a36 50%, #06261c 100%);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 12px 32px -8px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 24px 60px -12px rgba(0, 0, 0, 0.65);
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] body {
+  background-color: var(--bg-main);
+  color: var(--text-dark);
+}
+
+html[data-theme="dark"] .nav-item.logout:hover,
+html[data-theme="dark"] .icon-btn.logout-btn:hover,
+html[data-theme="dark"] .page.dashboard .dash-alert {
+  background: rgba(239, 68, 68, 0.12);
+}
+
+html[data-theme="dark"] .card {
+  background-color: var(--surface);
+}
+
+html[data-theme="dark"] .muted,
+html[data-theme="dark"] .habit-meta,
+html[data-theme="dark"] .daily-target,
+html[data-theme="dark"] .field-hint,
+html[data-theme="dark"] .info-grid dt {
+  color: var(--text-muted);
+}
+
+html[data-theme="dark"] .field-label,
+html[data-theme="dark"] .empty-state {
+  color: var(--text-muted);
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] .habit-form input[type="text"],
+html[data-theme="dark"] .habit-form input[type="number"],
+html[data-theme="dark"] .habit-form input[type="time"],
+html[data-theme="dark"] .habit-form input[type="email"],
+html[data-theme="dark"] .habit-form input[type="date"],
+html[data-theme="dark"] .habit-form input[type="password"],
+html[data-theme="dark"] .habit-form select,
+html[data-theme="dark"] .setting-select,
+html[data-theme="dark"] .daily-count-input input {
+  background-color: var(--bg-main);
+  border-color: var(--border-color);
+  color: var(--text-dark);
+}
+
+html[data-theme="dark"] .habit-form input:disabled {
+  background-color: var(--soft-bg);
+  color: var(--text-muted);
+}
+
+html[data-theme="dark"] .btn-secondary,
+html[data-theme="dark"] .chip {
+  background-color: var(--soft-bg);
+  border-color: var(--border-color);
+  color: var(--text-dark);
+}
+
+html[data-theme="dark"] .btn-secondary:hover:not(:disabled) {
+  background-color: var(--soft-bg);
+}
+
+html[data-theme="dark"] .chip.selected {
+  background-color: var(--primary-green);
+  border-color: var(--primary-green);
+  color: #06261c;
+}
+
+html[data-theme="dark"] .btn-danger {
+  background-color: transparent;
+  border-color: #7f1d1d;
+  color: #f87171;
+}
+
+html[data-theme="dark"] .btn-danger:hover:not(:disabled) {
+  background-color: rgba(239, 68, 68, 0.12);
+}
+
+html[data-theme="dark"] .badge {
+  background-color: var(--pill-bg);
+  color: var(--primary-green);
+}
+
+html[data-theme="dark"] .badge-muted,
+html[data-theme="dark"] .group-count {
+  background-color: var(--soft-bg);
+  color: var(--text-muted);
+}
+
+html[data-theme="dark"] .group-count.all-done {
+  background-color: rgba(22, 163, 74, 0.2);
+  color: #4ade80;
+}
+
+html[data-theme="dark"] .group-header {
+  background-color: var(--soft-bg);
+  border-bottom-color: var(--border-color);
+}
+
+html[data-theme="dark"] .group-rows > li + li,
+html[data-theme="dark"] .section-header,
+html[data-theme="dark"] .settings-list .setting-row + .setting-row {
+  border-color: var(--border-color);
+}
+
+html[data-theme="dark"] .daily-row:hover {
+  background-color: var(--soft-bg);
+}
+
+html[data-theme="dark"] .daily-row.done .daily-check .daily-title {
+  color: var(--text-muted);
+}
+
+html[data-theme="dark"] .progress,
+html[data-theme="dark"] .pw-strength-bars span,
+html[data-theme="dark"] .switch-track {
+  background-color: var(--track);
+}
+
+html[data-theme="dark"] .choice-card {
+  border-color: var(--border-color);
+}
+
+html[data-theme="dark"] .form-error {
+  background-color: rgba(239, 68, 68, 0.1);
+  border-color: #7f1d1d;
+  color: #fca5a5;
+}
+
+html[data-theme="dark"] .profile-tabs,
+html[data-theme="dark"] .auth-toggle {
+  background-color: var(--bg-main);
+}
+
+html[data-theme="dark"] .profile-tabs button {
+  color: var(--text-muted);
+}
+
+html[data-theme="dark"] .profile-tabs button:hover {
+  color: var(--text-dark);
+}
+
+html[data-theme="dark"] .profile-tabs button.active {
+  color: var(--primary-green);
+}
+
+html[data-theme="dark"] .segmented {
+  background-color: var(--bg-main);
+  border-color: var(--border-color);
+}
+
+html[data-theme="dark"] .segmented button {
+  color: var(--text-muted);
+}
+
+html[data-theme="dark"] .segmented button.selected {
+  background-color: var(--bg-card);
+  color: var(--primary-green);
+}
+
+html[data-theme="dark"] .info-grid > div {
+  background-color: var(--bg-main);
+  border-color: var(--border-color);
+}
+
+html[data-theme="dark"] .setting-row.danger {
+  background-color: rgba(239, 68, 68, 0.06);
+  border-color: #7f1d1d;
+}
+
+html[data-theme="dark"] .modal-icon {
+  background-color: var(--pill-bg);
+}
+
+html[data-theme="dark"] .modal-close:hover:not(:disabled) {
+  background-color: var(--soft-bg);
+  color: var(--text-dark);
+}
+
+html[data-theme="dark"] .setting-input,
+html[data-theme="dark"] .stepper button {
+  background-color: var(--bg-main);
+  border-color: var(--border-color);
+  color: var(--text-dark);
+}
+
+html[data-theme="dark"] .stepper {
+  border-color: var(--border-color);
+}
+
+html[data-theme="dark"] .save-status {
+  background-color: var(--soft-bg);
+  color: var(--text-muted);
+}
+
+html[data-theme="dark"] .save-status.saved {
+  background-color: rgba(22, 163, 74, 0.2);
+  color: #4ade80;
+}
+
+html[data-theme="dark"] .setting-tip {
+  background-color: rgba(245, 158, 11, 0.08);
+  border-color: #78350f;
+  color: #fcd34d;
+}
+
+html[data-theme="dark"] .preview {
+  background-color: var(--pill-bg);
+  color: var(--primary-green);
+}
+
+html[data-theme="dark"] .link-btn {
+  color: var(--primary-green);
+}

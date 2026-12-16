@@ -1,19 +1,33 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import './index.css';
-import App from './App';
-import reportWebVitals from './reportWebVitals';
+import React from "react";
+import ReactDOM from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
+import { ToastContainer } from "react-toastify";
+import App from "./App";
+import { AuthProvider } from "./Context/AuthContext";
+import { SettingsProvider } from "./Context/SettingsContext";
+import { registerServiceWorker } from "./pwa/registerServiceWorker";
+import { captureInstallPrompt } from "./pwa/install";
+import "./assets/styles/layout.css";
+import "./assets/styles/theme.css";
+// آخر حاجة: توحيد الشكل في كل الصفحات
+import "./assets/styles/ui.css";
+import "./assets/styles/pages.css";
 
-const root = ReactDOM.createRoot(
-  document.getElementById('root') as HTMLElement
-);
+// PWA: التثبيت على الشاشة الرئيسية + الإشعارات
+captureInstallPrompt();
+registerServiceWorker();
+
+const root = ReactDOM.createRoot(document.getElementById("root") as HTMLElement);
+
 root.render(
   <React.StrictMode>
-    <App />
-  </React.StrictMode>
+    <BrowserRouter>
+      <AuthProvider>
+        <SettingsProvider>
+          <App />
+        </SettingsProvider>
+      </AuthProvider>
+    </BrowserRouter>
+    <ToastContainer rtl position="top-center" autoClose={3000} newestOnTop closeButton={false} />
+  </React.StrictMode>,
 );
-
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-reportWebVitals();

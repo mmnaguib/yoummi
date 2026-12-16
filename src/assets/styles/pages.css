@@ -1,0 +1,204 @@
+/* ==========================================================================
+   pages.css — لمسات خاصة بكل صفحة فوق نظام التصميم (بيتحمّل بعد ui.css)
+   ========================================================================== */
+
+/* ============ أيقونة عنوان الصفحة ============ */
+.page-header h1 > svg:first-child,
+.page-header h1 > .title-icon {
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  border-radius: 12px;
+  background: var(--light-green-bg);
+  color: var(--primary-green);
+  flex-shrink: 0;
+}
+
+/* ============ البروفايل ============ */
+.profile-cover {
+  height: 120px !important;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.13' stroke-width='1'%3E%3Cpath d='M32 4l8 20 20 8-20 8-8 20-8-20-20-8 20-8z'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3C/g%3E%3C/svg%3E"),
+    var(--hero-gradient) !important;
+  background-size: 64px 64px, cover !important;
+}
+
+.profile-identity h1 {
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .profile-hero-body {
+    flex-direction: column;
+    align-items: center !important;
+    text-align: center;
+    padding: 0 16px 18px !important;
+  }
+
+  .profile-badges,
+  .profile-hero-actions {
+    justify-content: center;
+  }
+
+  .profile-tabs {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr);
+    margin: 4px 0 !important;
+  }
+
+  .profile-tabs button {
+    flex-direction: column;
+    gap: 2px !important;
+    min-height: 54px !important;
+    padding: 6px 2px !important;
+    font-size: 12px !important;
+  }
+
+  .profile-tabs button > span {
+    font-size: 17px;
+  }
+}
+
+/* ============ أهدافي / ملاحظاتي ============ */
+.p-filters {
+  flex-wrap: wrap;
+}
+
+.p-filters .filter-chips {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .p-filters {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch !important;
+  }
+
+  .p-filters select {
+    width: 100% !important;
+  }
+}
+
+/* ============ إدارة العادات ============ */
+.group-card {
+  padding: 0 !important;
+}
+
+.group-header,
+html[data-theme="dark"] .group-header {
+  background: transparent !important;
+  padding: 16px 18px 10px !important;
+  border-bottom: none !important;
+}
+
+.group-header h2 {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.group-rows {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 10px;
+  padding: 0 12px 12px;
+}
+
+.group-rows > li + li {
+  border-top: none !important;
+}
+
+.manage-row {
+  border-radius: 16px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  padding: 14px !important;
+  flex-direction: column;
+  align-items: stretch !important;
+  gap: 12px !important;
+  transition: border-color 0.18s var(--ease);
+}
+
+.manage-row:hover {
+  border-color: var(--primary-soft);
+}
+
+.manage-row .habit-actions {
+  justify-content: flex-start;
+}
+
+.manage-row .habit-actions .btn {
+  flex: 1;
+}
+
+.habit-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 12.5px;
+}
+
+@media (max-width: 640px) {
+  .group-rows {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============ تشيك بوكس العادات (يومي) ============ */
+.daily-check input,
+.task-check input {
+  accent-color: var(--primary-green) !important;
+}
+
+/* ============ الموبايل: أي جدول أو شارت يتسحب أفقياً بدل ما يكسر الصفحة ============ */
+@media (max-width: 640px) {
+  table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+/* لينكات جوه النصوص الصغيرة */
+.muted a,
+.settings-note a {
+  color: var(--primary-green);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.muted a:hover {
+  text-decoration: underline;
+}
+
+/* ============ صلاتي: أزرار الحالة صف واحد على الموبايل ============ */
+.w-prayer-row {
+  border-radius: 16px !important;
+  padding: 12px 14px !important;
+}
+
+@media (max-width: 640px) {
+  .w-prayer-actions {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px !important;
+  }
+
+  .w-prayer-actions .w-status-btn {
+    min-height: 36px;
+    padding-inline: 4px !important;
+    font-size: 12.5px;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .w-jamaah-toggle {
+    grid-column: 1 / -1;
+    font-size: 12.5px;
+  }
+
+  .w-prayer-actions .w-status-btn {
+    white-space: nowrap;
+  }
+}

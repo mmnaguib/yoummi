@@ -1,0 +1,949 @@
+/* ============ صفحة يومي ============ */
+.day-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ---------- العنوان والتاريخ ---------- */
+.d-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.d-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.d-title h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.d-title p {
+  margin: 0;
+  font-size: 13.5px;
+}
+.d-title-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--pill-bg);
+  color: var(--primary-green);
+}
+.d-date {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  color: var(--accent-purple);
+}
+.d-date div {
+  display: flex;
+  flex-direction: column;
+}
+.d-date strong {
+  color: var(--text-dark);
+  font-size: 14.5px;
+}
+.d-date small {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* ---------- الدواير ---------- */
+.d-ring {
+  position: relative;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+.d-ring svg {
+  position: absolute;
+  inset: 0;
+}
+.d-ring-bar {
+  transition: stroke-dashoffset 0.6s cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+.d-ring-label {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.15;
+  color: var(--text-dark);
+}
+.d-ring-label strong {
+  font-size: 18px;
+  font-weight: 800;
+}
+.d-ring-big {
+  font-size: 24px !important;
+}
+
+/* ---------- الملخص ---------- */
+.d-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.d-stat {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 98px;
+  padding: 14px 18px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+}
+.d-stat.tint-green {
+  background: var(--tint-green), var(--bg-card);
+}
+.d-stat.tint-blue {
+  background: var(--tint-blue), var(--bg-card);
+}
+.d-stat.tint-purple {
+  background: var(--tint-purple), var(--bg-card);
+}
+.d-stat.tint-blue .d-ring-label {
+  color: var(--accent-blue);
+}
+.d-stat.tint-green .d-ring-label svg {
+  color: var(--primary-green);
+}
+.d-stat-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.d-stat-text span {
+  font-size: 14px;
+  font-weight: 700;
+}
+.d-stat-text strong {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.d-stat-text small {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.d-cheer .d-stat-text span {
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+.d-trophy {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  background: rgba(226, 164, 59, 0.18);
+  color: var(--accent-gold);
+}
+.d-cheer .d-bar {
+  margin-top: 8px;
+}
+
+/* ---------- شريط تقدم ---------- */
+.d-bar {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--track);
+  overflow: hidden;
+}
+.d-bar.thick {
+  height: 10px;
+}
+.d-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--primary-soft), var(--primary-green));
+  transition: width 0.5s ease;
+}
+
+/* ---------- الصفوف ---------- */
+.d-row {
+  display: grid;
+  gap: 18px;
+  align-items: stretch;
+}
+.d-row-main {
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+}
+.d-row-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* ---------- الكارت العام ---------- */
+.d-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 20px;
+  min-width: 0;
+}
+.d-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.d-card-head h2 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 800;
+}
+.d-head-icon {
+  color: var(--primary-green);
+}
+.d-head-emoji {
+  font-size: 19px;
+}
+.d-pill {
+  padding: 1px 10px;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  color: var(--primary-green);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.d-link {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary-green);
+  text-decoration: none;
+}
+.d-more {
+  margin-top: auto;
+  align-self: stretch;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  background: var(--soft-bg);
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+.d-more:hover {
+  background: var(--light-green-bg);
+  color: var(--primary-green);
+}
+.d-card-btn {
+  margin-top: auto;
+}
+.d-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 18px 8px;
+  text-align: center;
+  color: var(--text-muted);
+}
+.d-empty p {
+  margin: 0;
+}
+.d-empty-art {
+  font-size: 44px;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.12));
+}
+.d-alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  background: rgba(226, 164, 59, 0.12);
+  border: 1px solid rgba(226, 164, 59, 0.35);
+  font-size: 13px;
+}
+.d-icon-btn {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.d-icon-btn:hover {
+  background: var(--soft-bg);
+  color: var(--text-dark);
+}
+.d-icon-btn.danger:hover {
+  color: var(--danger);
+}
+
+/* ---------- المهام ---------- */
+.d-tasks {
+  background: var(--tint-blue), var(--bg-card);
+}
+.d-task-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+.d-task {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 4px;
+  border-bottom: 1px solid var(--border-color);
+}
+.d-task:last-child {
+  border-bottom: none;
+}
+.d-task.editing {
+  display: block;
+  padding: 8px 0;
+}
+.d-check {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid var(--border-color);
+  background: var(--bg-card);
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.d-check:hover {
+  border-color: var(--primary-green);
+}
+.d-task.done .d-check {
+  background: var(--primary-green);
+  border-color: var(--primary-green);
+}
+.d-task-num {
+  width: 16px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  text-align: center;
+}
+.d-task-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.d-task-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.d-task.done .d-task-title {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+.d-task-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+.d-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.d-priority {
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--soft-bg);
+}
+.d-priority.p-High {
+  background: rgba(224, 82, 82, 0.12);
+  color: var(--danger);
+}
+.d-priority.p-Low {
+  opacity: 0.8;
+}
+.d-task.p-High:not(.done) {
+  box-shadow: inset -3px 0 0 var(--danger);
+  padding-inline-start: 8px;
+}
+.d-task-actions {
+  display: flex;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.d-task:hover .d-task-actions,
+.d-task:focus-within .d-task-actions {
+  opacity: 1;
+}
+@media (hover: none) {
+  .d-task-actions {
+    opacity: 1;
+  }
+}
+.d-task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  border: 1px solid var(--primary-green);
+}
+.d-task-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text-dark);
+  font: inherit;
+  font-size: 15px;
+  padding: 4px 2px;
+}
+.d-task-input:focus {
+  box-shadow: none !important;
+}
+.d-task-form-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.d-task-form-row select,
+.d-mini-field input {
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--soft-bg);
+  color: var(--text-dark);
+  font: inherit;
+  font-size: 13px;
+}
+.d-mini-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-muted);
+}
+.d-task-form-actions {
+  display: flex;
+  gap: 6px;
+  margin-inline-start: auto;
+}
+
+/* ---------- العبادات ---------- */
+.d-worship {
+  background: var(--tint-green), var(--bg-card);
+}
+.d-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius);
+  background: var(--soft-bg);
+}
+.d-tabs button {
+  flex: 1;
+  padding: 7px 6px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.d-tabs button.selected {
+  background: var(--bg-card);
+  color: var(--primary-green);
+  box-shadow: var(--shadow-sm);
+}
+.d-prayers {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+.d-prayer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 4px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-dark);
+  font: inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.d-prayer:hover:not(.done) {
+  border-color: var(--primary-green);
+  transform: translateY(-2px);
+}
+.d-prayer.done {
+  cursor: default;
+  border-color: color-mix(in srgb, var(--primary-green) 45%, transparent);
+}
+.d-prayer.missed {
+  cursor: default;
+  opacity: 0.75;
+}
+.d-prayer-icon {
+  font-size: 22px;
+}
+.d-prayer strong {
+  font-size: 13px;
+}
+.d-prayer small {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.d-prayer-state {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 4px;
+  border-radius: 50%;
+  border: 2px solid var(--border-color);
+  color: #fff;
+}
+.d-prayer.done .d-prayer-state {
+  background: var(--primary-green);
+  border-color: var(--primary-green);
+}
+.d-prayer.missed .d-prayer-state {
+  background: var(--danger);
+  border-color: var(--danger);
+}
+.d-azkar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.d-azkar-list a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: inherit;
+  text-decoration: none;
+  font-size: 13.5px;
+}
+.d-azkar-list .d-bar {
+  grid-column: 1 / -1;
+}
+.d-azkar-count {
+  font-weight: 700;
+  color: var(--primary-green);
+}
+.d-quran-mini {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 10px;
+}
+.d-quran-mini > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+}
+
+/* ---------- كارت الأذكار ---------- */
+.d-azkar {
+  background: var(--tint-green), var(--bg-card);
+}
+.d-azkar-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.d-azkar-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.d-azkar-text strong {
+  font-size: 16px;
+}
+.d-azkar-badge {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--pill-bg);
+  color: var(--primary-green);
+  font-weight: 800;
+  font-size: 14px;
+}
+.d-azkar-badge.done {
+  background: var(--primary-green);
+  color: #fff;
+  box-shadow: 0 0 0 6px var(--light-green-bg);
+}
+
+/* ---------- كارت القرآن ---------- */
+.d-quran {
+  background: var(--tint-gold), var(--bg-card);
+}
+.d-quran-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.d-quran-facts {
+  flex: 1;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.d-quran-facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--border-color);
+}
+.d-quran-facts div:last-child {
+  border-bottom: none;
+}
+.d-quran-facts dt {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.d-quran-facts dd {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+/* ---------- العادات ---------- */
+.d-habit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: 12px 8px;
+}
+.d-habit {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.d-habit-ring {
+  border: none;
+  padding: 0;
+  background: transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+.d-habit-ring:active:not(:disabled) {
+  transform: scale(0.94);
+}
+.d-habit-ring:disabled {
+  opacity: 0.6;
+}
+.d-habit-icon {
+  font-size: 20px;
+  line-height: 1.1;
+}
+.d-habit .d-ring-label small {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.d-habit.done .d-ring-label small {
+  color: var(--primary-green);
+}
+.d-habit-minus {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 4px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.d-habit-title {
+  max-width: 100%;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.d-streak {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #e8772e;
+}
+.d-streak.muted {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* ---------- الجدول الزمني ---------- */
+.d-legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.d-legend i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-inline-start: 6px;
+}
+.k-prayer {
+  --k: var(--primary-green);
+}
+.k-task {
+  --k: var(--accent-blue);
+}
+.k-habit {
+  --k: var(--accent-purple);
+}
+.d-legend i {
+  background: var(--k);
+}
+.d-tl-scroll {
+  overflow-x: auto;
+  padding: 4px 2px 8px;
+  scroll-snap-type: x proximity;
+}
+.d-tl {
+  position: relative;
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: max-content;
+}
+/* الخط اللي بيوصل النقط */
+.d-tl::before {
+  content: "";
+  position: absolute;
+  top: 19px;
+  inset-inline: 30px;
+  height: 2px;
+  background: var(--track);
+}
+.d-tl-item {
+  position: relative;
+  width: 128px;
+  flex-shrink: 0;
+  scroll-snap-align: center;
+}
+.d-tl-item a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 0 4px 6px;
+  color: inherit;
+  text-decoration: none;
+  text-align: center;
+}
+.d-tl-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--k);
+  background: var(--bg-card);
+  font-size: 17px;
+  z-index: 1;
+}
+.d-tl-item.done .d-tl-icon {
+  background: var(--k);
+  color: #fff;
+  font-weight: 800;
+}
+.d-tl-item.past:not(.done) {
+  opacity: 0.55;
+}
+.d-tl-item.next .d-tl-icon {
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--k) 22%, transparent);
+}
+.d-tl-time {
+  font-size: 13px;
+  font-weight: 800;
+  direction: ltr;
+}
+.d-tl-label {
+  max-width: 100%;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.d-tl-now {
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--k);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+/* ---------- البانر ---------- */
+.d-banner {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 74px;
+  padding: 14px 20px;
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(90deg, rgba(8, 22, 18, 0.78), rgba(8, 22, 18, 0.3), rgba(8, 22, 18, 0.78)),
+    url("../images/mosque.jfif") center 42% / cover no-repeat;
+  color: #f3f7f4;
+  text-align: center;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+.d-banner p {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+/* ---------- الشاشات الأصغر ---------- */
+@media (max-width: 1200px) {
+  .d-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .d-row-three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .d-row-three .d-habits {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 1000px) {
+  .d-row-main {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .day-page {
+    gap: 14px;
+  }
+  .d-header {
+    gap: 10px;
+  }
+  .d-title h1 {
+    font-size: 22px;
+  }
+  .d-title p {
+    display: none;
+  }
+  .d-date {
+    width: 100%;
+    padding: 8px 12px;
+  }
+  .d-summary {
+    gap: 10px;
+  }
+  /* الإنجاز الكلي والتشجيع بعرض الشاشة، والمهام والعادات جنب بعض */
+  .d-summary .d-stat:first-child,
+  .d-summary .d-cheer {
+    grid-column: 1 / -1;
+  }
+  .d-stat {
+    min-height: 0;
+    padding: 12px;
+    gap: 10px;
+  }
+  .d-stat:not(:first-child):not(.d-cheer) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .d-stat-text strong {
+    font-size: 19px;
+  }
+  .d-row-three {
+    grid-template-columns: 1fr;
+  }
+  .d-card {
+    padding: 14px;
+  }
+  .d-prayers {
+    gap: 5px;
+  }
+  .d-prayer {
+    padding: 8px 2px 10px;
+  }
+  .d-prayer-icon {
+    font-size: 19px;
+  }
+  .d-prayer strong {
+    font-size: 12px;
+  }
+  .d-tl-item {
+    width: 108px;
+  }
+  .d-banner p {
+    font-size: 14px;
+  }
+}
