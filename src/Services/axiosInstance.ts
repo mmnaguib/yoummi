@@ -2,7 +2,7 @@ import axios from "axios";
 import authStorage from "../Utils/authStorage";
 
 // تقدر تغيره من ملف .env.local:  REACT_APP_API_URL=https://localhost:7241/api/
-const baseUrl = process.env.REACT_APP_API_URL ?? "https://youmii.doasp.net/api/";
+const baseUrl = process.env.REACT_APP_API_URL ?? "http://youmii.doasp.net/api/";
 
 const axiosInstance = axios.create({
   baseURL: baseUrl,
