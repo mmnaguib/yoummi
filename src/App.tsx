@@ -20,6 +20,9 @@ import QuranReader from "./Pages/Quran/QuranReader";
 import GoalsPage from "./Pages/Goals/GoalsPage";
 import NotesPage from "./Pages/Notes/NotesPage";
 import StatsPage from "./Pages/Stats/StatsPage";
+import FeedbackPage from "./Pages/Feedback/FeedbackPage";
+import AdminDashboardPage from "./Pages/Admin/AdminDashboardPage";
+import AdminOpinionsPage from "./Pages/Admin/AdminOpinionsPage";
 
 function App() {
   return (
@@ -46,9 +49,12 @@ function App() {
           <Route path="/goals" element={<GoalsPage />} />
           <Route path="/notes" element={<NotesPage />} />
           <Route path="/stats" element={<StatsPage />} />
+          <Route path="/feedback" element={<FeedbackPage />} />
 
-          {/* إدارة الصلوات والأذكار: سوبر أدمن بس */}
+          {/* الإدارة: سوبر أدمن بس */}
           <Route element={<ProtectedRoute roles={["SuperAdmin"]} />}>
+            <Route path="/admin" element={<AdminDashboardPage />} />
+            <Route path="/admin/opinions" element={<AdminOpinionsPage />} />
             <Route path="/admin/worship" element={<WorshipAdminPage />} />
           </Route>
         </Route>

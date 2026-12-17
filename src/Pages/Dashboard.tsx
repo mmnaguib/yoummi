@@ -91,6 +91,8 @@ interface WeekDayStat {
 const Dashboard: React.FC = () => {
   const navigate = useNavigate();
   const { settings, format } = useSettings();
+  // جملة واحدة للزيارة دي، مش كل render (كانت بتتغير مع أي تحديث للصفحة)
+  const [quote] = useState(() => quotes[Math.floor(Math.random() * quotes.length)]);
 
   // "النهارده" حسب المنطقة الزمنية في إعدادات المستخدم
   const todayKey = format.today().toDateString();
@@ -335,9 +337,9 @@ const Dashboard: React.FC = () => {
             )}
           </div>
 
-          <div className="banner-quote">
-            {quotes[Math.floor(Math.random() * quotes.length)]}
-          </div>
+          <blockquote className="banner-quote" title={quote}>
+            <p>{quote}</p>
+          </blockquote>
         </div>
       </section>
 

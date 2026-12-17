@@ -29,6 +29,9 @@ export interface IAuthResponse {
   message: string;
   token: string;
   expiresAtUtc: string;
+  /** بيتبعت لـ auth/refresh لما الـ token يخلص */
+  refreshToken: string;
+  refreshExpiresAtUtc: string;
   user: IUser;
 }
 

@@ -1,4 +1,5 @@
 import { IAuthResponse, ILogin, IRegister, IRegisterResponse, IUser } from "../interfaces/Auth";
+import authStorage from "../Utils/authStorage";
 import axiosInstance from "./axiosInstance";
 
 const AuthServices = {
@@ -17,8 +18,9 @@ const AuthServices = {
     return res.data;
   },
 
+  /** بنلغي الـ refresh token على السيرفر عشان مايتستخدمش تاني */
   logout: async () => {
-    await axiosInstance.post("auth/logout");
+    await axiosInstance.post("auth/logout", { refreshToken: authStorage.getRefreshToken() });
   },
 };
 

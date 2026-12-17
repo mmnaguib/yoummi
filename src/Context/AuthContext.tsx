@@ -2,6 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useS
 import { ILogin, IRegister, IUser, Role } from "../interfaces/Auth";
 import AuthServices from "../Services/AuthServices";
 import authStorage from "../Utils/authStorage";
+import { AUTH_EVENT } from "../Services/axiosInstance";
 import { detachPushOnLogout } from "../pwa/push";
 
 interface AuthContextValue {
@@ -18,15 +19,33 @@ interface AuthContextValue {
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
-  // نقرأ المستخدم المحفوظ فوراً عشان الصفحة ما تعملش redirect غلط وقت التحميل
+  // نقرأ المستخدم المحفوظ فوراً عشان الصفحة ما تعملش redirect غلط وقت التحميل.
+  // حتى لو الـ access token خلص، طول ما فيه refresh token يبقى داخل (الـ interceptor بيجدد لوحده)
   const [user, setUser] = useState<IUser | null>(() =>
-    authStorage.getToken() ? authStorage.getUser() : null,
+    authStorage.hasSession() ? authStorage.getUser() : null,
   );
 
-  // نحدّث بيانات المستخدم من السيرفر مرة عند فتح الموقع
-  // (لو التوكن مش صالح، الـ interceptor هيطلّعه لصفحة الدخول)
+  // الـ interceptor بيبلّغنا لما الجلسة تتجدد (بيانات/صلاحيات جديدة) أو تخلص
   useEffect(() => {
-    if (!authStorage.getToken()) return;
+    const onAuth = (e: Event) => setUser((e as CustomEvent<IUser | null>).detail);
+    window.addEventListener(AUTH_EVENT, onAuth);
+    return () => window.removeEventListener(AUTH_EVENT, onAuth);
+  }, []);
+
+  // لو اتعمل دخول/خروج من تاب تاني نمشي معاه
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key !== null && e.key !== "user" && e.key !== "refreshToken") return;
+      setUser(authStorage.hasSession() ? authStorage.getUser() : null);
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
+
+  // نحدّث بيانات المستخدم من السيرفر مرة عند فتح الموقع
+  // (لو التوكن خلص الـ interceptor بيجدده، ولو الجلسة كلها خلصت بيطلّعه لصفحة الدخول)
+  useEffect(() => {
+    if (!authStorage.hasSession()) return;
     AuthServices.me()
       .then((fresh) => {
         authStorage.saveUser(fresh);
